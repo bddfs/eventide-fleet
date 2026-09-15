@@ -1,0 +1,768 @@
+{
+  "schemaVersion": 1,
+  "balanceVersion": "0.2-proposal",
+  "notes": "Prototype defaults, not final balance. rulesText is documentation; implement explicit typed effect handlers, never eval strings.",
+  "decks": [
+    {
+      "shipClass": "battleship",
+      "nameZh": "戰列艦",
+      "prototypeMaxHull": 100,
+      "prototypeArmour": 0,
+      "starterCardCount": 16,
+      "passive": "無額外被動；以三張政策、穩定炮火與護盾作為第一版基準。",
+      "cards": [
+        {
+          "id": "bs_salvo",
+          "nameZh": "艦炮齊射",
+          "count": 5,
+          "baseCost": 1,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "bs_salvo",
+          "rulesText": "對一艘敵艦造成 10 傷害。"
+        },
+        {
+          "id": "bs_shield",
+          "nameZh": "偏轉護盾",
+          "count": 5,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [
+            "shield"
+          ],
+          "effectId": "bs_shield",
+          "rulesText": "自身獲得 10 暫時護盾。"
+        },
+        {
+          "id": "bs_breaker",
+          "nameZh": "破甲",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "bs_breaker",
+          "rulesText": "本戰鬥每打出第 3 張突襲，該張傷害 +20%；每張牌計一次，跨回合累積。"
+        },
+        {
+          "id": "bs_em",
+          "nameZh": "電磁干擾",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "bs_em",
+          "rulesText": "本回合自身打出護盾戰術後，自身受到的敵方攻擊 -25%，至敵方階段結束。"
+        },
+        {
+          "id": "bs_overclock",
+          "nameZh": "超頻供能",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "bs_overclock",
+          "rulesText": "原始 CP >=2 的其他卡牌，啟用後下一次抽到時該手費用為 1；每實體卡每戰鬥限一次。"
+        },
+        {
+          "id": "bs_torpedo",
+          "nameZh": "重型魚雷",
+          "count": 1,
+          "baseCost": 3,
+          "category": "assault",
+          "destination": "expended",
+          "tags": [
+            "special",
+            "consumable",
+            "torpedo"
+          ],
+          "effectId": "bs_torpedo",
+          "rulesText": "40 傷害；忽略目標 50% 的護甲減傷比例。"
+        },
+        {
+          "id": "bs_overcharged",
+          "nameZh": "過載主炮",
+          "count": 1,
+          "baseCost": 2,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [
+            "special"
+          ],
+          "effectId": "bs_overcharged",
+          "rulesText": "24 傷害；不加入舊討論中可選的政策額外 +4。"
+        },
+        {
+          "id": "bs_barrier",
+          "nameZh": "艦隊屏障",
+          "count": 1,
+          "baseCost": 2,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [
+            "special",
+            "shield"
+          ],
+          "effectId": "bs_barrier",
+          "rulesText": "自身 +20 護盾；若為 SCREEN 的掩護艦，其明確連結的一艘後排友艦 +10 護盾。"
+        }
+      ]
+    },
+    {
+      "shipClass": "privateer",
+      "nameZh": "私掠船",
+      "prototypeMaxHull": 80,
+      "prototypeArmour": 0,
+      "starterCardCount": 16,
+      "passive": "私掠許可：曾對敵艦造成實際 Shield/Hull 損失即登記；戰勝時該敵艦基礎 AC +20%。全艦隊同一敵艦只加一次，不需要私掠船尾刀。",
+      "cards": [
+        {
+          "id": "pv_light",
+          "nameZh": "輕型速射炮",
+          "count": 2,
+          "baseCost": 1,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "pv_light",
+          "rulesText": "8 傷害；目標 PREY 時另 +4。"
+        },
+        {
+          "id": "pv_raking",
+          "nameZh": "掠射",
+          "count": 2,
+          "baseCost": 1,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "pv_raking",
+          "rulesText": "9 傷害；若消耗自身本回合的側翼狀態則另 +5。"
+        },
+        {
+          "id": "pv_finish",
+          "nameZh": "終結者",
+          "count": 1,
+          "baseCost": 1,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "pv_finish",
+          "rulesText": "10 傷害；目標 PREY 時改為 18。"
+        },
+        {
+          "id": "pv_claim",
+          "nameZh": "掛賞",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "pv_claim",
+          "rulesText": "指定敵艦獲得 BOUNTY，若最終戰勝且敵艦被擊毀，額外 +40 AC；同敵艦不可重複。"
+        },
+        {
+          "id": "pv_flank",
+          "nameZh": "側翼突進",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "pv_flank",
+          "rulesText": "自身本回合下一張突襲獲得側翼狀態並忽略目標 25% 護甲；不實際移動沙盤單位。"
+        },
+        {
+          "id": "pv_salvage",
+          "nameZh": "打撈權",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "pv_salvage",
+          "rulesText": "指定 PREY；若任一友艦本回合擊毀它且戰勝，額外 +30 AC；同敵艦限一次。"
+        },
+        {
+          "id": "pv_decoy",
+          "nameZh": "誘餌",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "pv_decoy",
+          "rulesText": "下一次針對自身的 Direct 攻擊 -30%，至本回合結束。"
+        },
+        {
+          "id": "pv_escape",
+          "nameZh": "脫離航線",
+          "count": 1,
+          "baseCost": 0,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "pv_escape",
+          "rulesText": "自己與一艘存活友艦交換槽位；不改陣型、不消耗免費換陣。沒有其他艦時不能出。"
+        },
+        {
+          "id": "pv_prize",
+          "nameZh": "戰利品法",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "pv_prize",
+          "rulesText": "本戰鬥第一艘被擊毀且有 BOUNTY 的敵艦，在戰勝時額外 +25 AC；同名艦隊效果不疊加。"
+        },
+        {
+          "id": "pv_opportunist",
+          "nameZh": "機會主義",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "pv_opportunist",
+          "rulesText": "自身突襲對 PREY 傷害 +20%。"
+        },
+        {
+          "id": "pv_blackmarket",
+          "nameZh": "黑市關係",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "pv_blackmarket",
+          "rulesText": "戰勝後取得下一個服務港第一筆非商品購買 -15% 券；不重複疊加，不影響商品買賣套利。"
+        },
+        {
+          "id": "pv_boarding",
+          "nameZh": "登艦掠奪",
+          "count": 1,
+          "baseCost": 2,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [
+            "special"
+          ],
+          "effectId": "pv_boarding",
+          "rulesText": "12 傷害；出牌前目標為 PREY 時加登艦標記，任一友軍本回合擊毀它且戰勝，額外 +60 AC；每敵艦一次。"
+        },
+        {
+          "id": "pv_sabotage",
+          "nameZh": "破壞炸藥",
+          "count": 1,
+          "baseCost": 2,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [
+            "special"
+          ],
+          "effectId": "pv_sabotage",
+          "rulesText": "18 傷害；目標本回合下一次攻擊 -20%，jamming 類別。"
+        },
+        {
+          "id": "pv_cloak",
+          "nameZh": "緊急匿蹤",
+          "count": 1,
+          "baseCost": 2,
+          "category": "tactic",
+          "destination": "exhaust",
+          "tags": [
+            "special"
+          ],
+          "effectId": "pv_cloak",
+          "rulesText": "本回合針對自身的敵方攻擊 -50%。"
+        }
+      ]
+    },
+    {
+      "shipClass": "missile_cruiser",
+      "nameZh": "導彈巡洋艦",
+      "prototypeMaxHull": 80,
+      "prototypeArmour": 0,
+      "starterCardCount": 16,
+      "passive": "戰術資料鏈：每艦每回合免費 ANALYSE 一艘敵艦；共享詳細攻擊資訊與本回合已分析標記，不消耗 CP。",
+      "cards": [
+        {
+          "id": "mc_secondary",
+          "nameZh": "副炮射擊",
+          "count": 4,
+          "baseCost": 1,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "mc_secondary",
+          "rulesText": "8 傷害。"
+        },
+        {
+          "id": "mc_lock",
+          "nameZh": "目標鎖定",
+          "count": 2,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "mc_lock",
+          "rulesText": "目標獲得本回合 LOCKED：下一張友方突襲對其傷害 +20%，消耗 1 次鎖定使用次數。"
+        },
+        {
+          "id": "mc_forecast",
+          "nameZh": "威脅預判",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "mc_forecast",
+          "rulesText": "揭示一艘敵艦下一回合的模式行動與目標選擇規則；若敵艦死亡該預測自然失效。"
+        },
+        {
+          "id": "mc_jamming",
+          "nameZh": "電子干擾",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "mc_jamming",
+          "rulesText": "目標下一次攻擊 -25%；若本回合已 ANALYSED 則 -35%；至本回合結束。"
+        },
+        {
+          "id": "mc_intercept",
+          "nameZh": "攔截解算",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "mc_intercept",
+          "rulesText": "指定友艦，本回合下一次受到 Missile/Torpedo 攻擊 -50%。"
+        },
+        {
+          "id": "mc_network",
+          "nameZh": "網路火控",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "mc_network",
+          "rulesText": "自身之後打出的鎖定改為 3 次使用、每次 +15%，取代而非疊上基礎 +20%；既有鎖定不追溯。"
+        },
+        {
+          "id": "mc_predictive",
+          "nameZh": "預測作戰",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "mc_predictive",
+          "rulesText": "每回合自身第一次成功 ANALYSE 使該敵艦本回合下一次攻擊 -15%；不追溯已做的分析。"
+        },
+        {
+          "id": "mc_guidance",
+          "nameZh": "制導網路",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "mc_guidance",
+          "rulesText": "自身消耗型 Missile/Torpedo 對出牌前仍有 LOCKED 的敵艦傷害 +20%；可與鎖定倍率相乘。"
+        },
+        {
+          "id": "mc_antiship",
+          "nameZh": "反艦導彈",
+          "count": 1,
+          "baseCost": 2,
+          "category": "assault",
+          "destination": "expended",
+          "tags": [
+            "consumable",
+            "missile"
+          ],
+          "effectId": "mc_antiship",
+          "rulesText": "28 傷害；目標出牌前 LOCKED 則基礎傷害改為 36，再套用鎖定倍率。"
+        },
+        {
+          "id": "mc_torpedo",
+          "nameZh": "穿透型魚雷",
+          "count": 1,
+          "baseCost": 3,
+          "category": "assault",
+          "destination": "expended",
+          "tags": [
+            "consumable",
+            "torpedo"
+          ],
+          "effectId": "mc_torpedo",
+          "rulesText": "48 傷害、忽略 50% 護甲；目標已 ANALYSED 則忽略 75% 護甲。"
+        },
+        {
+          "id": "mc_swarm",
+          "nameZh": "蜂群導彈齊射",
+          "count": 1,
+          "baseCost": 3,
+          "category": "assault",
+          "destination": "expended",
+          "tags": [
+            "consumable",
+            "missile"
+          ],
+          "effectId": "mc_swarm",
+          "rulesText": "三次 12 傷害，可指定同一艘或多艘敵艦；一張突襲。對每個受攻擊敵艦最多消耗一次鎖定；該倍率覆蓋對它的所有本卡命中。"
+        },
+        {
+          "id": "mc_emp",
+          "nameZh": "電磁彈頭",
+          "count": 1,
+          "baseCost": 2,
+          "category": "assault",
+          "destination": "expended",
+          "tags": [
+            "consumable",
+            "missile"
+          ],
+          "effectId": "mc_emp",
+          "rulesText": "先摧毀目標最多 15 護盾（不溢出傷害），再造成 15 傷害；禁止其本回合與下一回合獲得新護盾。"
+        }
+      ]
+    },
+    {
+      "shipClass": "carrier",
+      "nameZh": "航空母艦",
+      "prototypeMaxHull": 85,
+      "prototypeArmour": 0,
+      "starterCardCount": 16,
+      "passive": "飛行作業：最多 2 個編隊；Demo 開戰預設 1 個 Fighter（可配置）。每回合免費重新指派 1 個編隊的基本任務。",
+      "cards": [
+        {
+          "id": "cv_launch",
+          "nameZh": "部署戰鬥機編隊",
+          "count": 2,
+          "baseCost": 2,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "cv_launch",
+          "rulesText": "有空槽才可出；部署 Fighter 並立即對一艘敵艦造成 5 傷害，從下一回合起 STRIKE 自動攻擊 6。"
+        },
+        {
+          "id": "cv_sweep",
+          "nameZh": "戰鬥機掃蕩",
+          "count": 2,
+          "baseCost": 1,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "cv_sweep",
+          "rulesText": "指派一個 STRIKE Fighter 立即攻擊 8；對敵方 Fighter/Drone 改為 12。沒有合法 Fighter 不可出。"
+        },
+        {
+          "id": "cv_escort",
+          "nameZh": "護航指派",
+          "count": 2,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "cv_escort",
+          "rulesText": "指定 Fighter 護航一艘友艦；本回合 escort 減傷提升至一般 20%、Missile/Torpedo/Fighter 35%；任務持續，增強值回合結束失效。"
+        },
+        {
+          "id": "cv_patrol",
+          "nameZh": "戰鬥空中巡邏",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "cv_patrol",
+          "rulesText": "本回合己方 Carrier 的 INTERCEPT 編隊減傷強度 +25%（乘 1.25，非加 25 個百分點）。"
+        },
+        {
+          "id": "cv_coordinated",
+          "nameZh": "協同打擊",
+          "count": 1,
+          "baseCost": 1,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "cv_coordinated",
+          "rulesText": "自身所有 STRIKE 編隊各立即額外攻擊一次：Fighter 6、Bomber 10。一張突襲，至少一個合法編隊。"
+        },
+        {
+          "id": "cv_recall",
+          "nameZh": "緊急召回",
+          "count": 1,
+          "baseCost": 0,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "cv_recall",
+          "rulesText": "將自身一個已部署編隊移回機庫並失去當前任務、解除所有其護航；釋放部署槽，不回復本戰鬥 HP。下一次同型部署可重新使用它。"
+        },
+        {
+          "id": "cv_superiority",
+          "nameZh": "制空權",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "cv_superiority",
+          "rulesText": "自身 INTERCEPT 編隊攔截強度乘 1.25；與巡邏可相乘，仍受總減傷上限限制。"
+        },
+        {
+          "id": "cv_strike_policy",
+          "nameZh": "打擊學說",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "cv_strike_policy",
+          "rulesText": "每個 STRIKE 編隊每回合第一次實際攻擊 +25%；部署時出擊也算，不能同回合重複吃第一次。"
+        },
+        {
+          "id": "cv_coverage",
+          "nameZh": "艦隊空中掩護",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "cv_coverage",
+          "rulesText": "自身 Fighter 護航主要目標外，其陣型一階相鄰友艦獲得 10% escort 減傷；同類只取最高，不含自己主要目標的額外疊加。"
+        },
+        {
+          "id": "cv_bomber",
+          "nameZh": "轟炸機編隊",
+          "count": 1,
+          "baseCost": 2,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [
+            "special"
+          ],
+          "effectId": "cv_bomber",
+          "rulesText": "有空槽才可出；部署 Bomber，立即造成 10 傷害；之後每回合 STRIKE 10，不能 Escort/Intercept。"
+        },
+        {
+          "id": "cv_mass",
+          "nameZh": "大規模出擊",
+          "count": 1,
+          "baseCost": 3,
+          "category": "assault",
+          "destination": "exhaust",
+          "tags": [
+            "special"
+          ],
+          "effectId": "cv_mass",
+          "rulesText": "必須有 2 個空部署槽；部署兩個 Fighter，各立即造成 4 傷害，從下回合起各 STRIKE 6。"
+        },
+        {
+          "id": "cv_strategic",
+          "nameZh": "戰略護航",
+          "count": 1,
+          "baseCost": 2,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [
+            "special"
+          ],
+          "effectId": "cv_strategic",
+          "rulesText": "使用 1–2 個可用 Fighter，各配一艘不同友艦；本回合一般減傷 25%、Missile/Torpedo/Fighter 40%。執勤期間不能攻擊，任務到回合結束後回復原模式。"
+        },
+        {
+          "id": "cv_emergency_cap",
+          "nameZh": "緊急制空掩護",
+          "count": 1,
+          "baseCost": 2,
+          "category": "tactic",
+          "destination": "exhaust",
+          "tags": [
+            "special"
+          ],
+          "effectId": "cv_emergency_cap",
+          "rulesText": "需至少一個已部署 Fighter；本回合全隊 Missile/Torpedo/Fighter 受到傷害 -20%（escort 類別）。該 Fighter 本回合不攻擊。"
+        }
+      ]
+    },
+    {
+      "shipClass": "transport",
+      "nameZh": "運輸艦",
+      "prototypeMaxHull": 90,
+      "prototypeArmour": 0,
+      "starterCardCount": 16,
+      "passive": "貨艙 4 格；每場勝利提供下一次非商品消耗品補給購買 -15% 券，同隊不疊加。出發可選通用／戰鬥／醫療／貿易預設裝載。",
+      "cards": [
+        {
+          "id": "tr_pointdefence",
+          "nameZh": "點防禦炮",
+          "count": 3,
+          "baseCost": 1,
+          "category": "assault",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "tr_pointdefence",
+          "rulesText": "7 傷害；對 Fighter/Drone 改為 12。"
+        },
+        {
+          "id": "tr_support",
+          "nameZh": "現場支援",
+          "count": 2,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [
+            "shield"
+          ],
+          "effectId": "tr_support",
+          "rulesText": "一艘存活友艦獲得 10 護盾，可選自己。"
+        },
+        {
+          "id": "tr_medical",
+          "nameZh": "醫療派遣",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "tr_medical",
+          "rulesText": "消耗本艦一格醫療補給，恢復一艘友艦 14 Hull；無補給或沒有受傷目標時不可出。"
+        },
+        {
+          "id": "tr_ammo_transfer",
+          "nameZh": "彈藥轉移",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "tr_ammo_transfer",
+          "rulesText": "指定友艦，其本回合下一張消耗型突襲 -1 CP，最低 1；本卡不免費產生彈藥，不耗 Cargo。"
+        },
+        {
+          "id": "tr_tow",
+          "nameZh": "緊急拖曳",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "tr_tow",
+          "rulesText": "將一艘友艦與一個受保護槽的友艦交換；有實際位置改變才可用，不改陣型、不消耗免費換陣。無受保護槽則不可出。"
+        },
+        {
+          "id": "tr_rapid",
+          "nameZh": "快速部署",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [],
+          "effectId": "tr_rapid",
+          "rulesText": "指定友艦，本回合下一張原始 CP >=2 且目前費用 >1 的卡以 1 CP 打出。可選自己。"
+        },
+        {
+          "id": "tr_arsenal",
+          "nameZh": "軍火後勤",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "tr_arsenal",
+          "rulesText": "全隊每回合第一張成功獲此優惠的消耗型突襲 -1 CP，最低 1；重複政策不疊加、不變成每艦一次。"
+        },
+        {
+          "id": "tr_medical_policy",
+          "nameZh": "艦隊醫療網路",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "tr_medical_policy",
+          "rulesText": "自身提供的有效 Hull 治療乘 1.25；每回合第一次成功治療該目標另 +5 護盾。"
+        },
+        {
+          "id": "tr_trade",
+          "nameZh": "貿易協議",
+          "count": 1,
+          "baseCost": 2,
+          "category": "policy",
+          "destination": "policy",
+          "tags": [],
+          "effectId": "tr_trade",
+          "rulesText": "戰勝後生成不疊加的本次遠征商品券：商品買價 -10%、賣價 +10%；不影響武器/修理，不重複套用。"
+        },
+        {
+          "id": "tr_bomb",
+          "nameZh": "防區外精確制導重型炸彈",
+          "count": 1,
+          "baseCost": 3,
+          "category": "assault",
+          "destination": "expended",
+          "tags": [
+            "special",
+            "consumable",
+            "guided_bomb",
+            "cargo_backed"
+          ],
+          "effectId": "tr_bomb",
+          "rulesText": "需目標 LOCKED 或本回合 ANALYSED，且本艦貨艙有此炸彈實體；50 傷害，目標當前為 Charge/Defend 意圖時 +25%。卡與貨物是同一發，不可重複扣兩件。"
+        },
+        {
+          "id": "tr_stabilize",
+          "nameZh": "緊急穩定",
+          "count": 1,
+          "baseCost": 2,
+          "category": "tactic",
+          "destination": "expended",
+          "tags": [
+            "special",
+            "consumable"
+          ],
+          "effectId": "tr_stabilize",
+          "rulesText": "消耗 1 醫療補給。目標本回合第一次受致命 Hull 傷害時保留 1 Hull 並 +15 護盾；觸發一次後移除，不能復活已毀艦。"
+        },
+        {
+          "id": "tr_resupply",
+          "nameZh": "戰地再補給",
+          "count": 1,
+          "baseCost": 2,
+          "category": "tactic",
+          "destination": "exhaust",
+          "tags": [
+            "special"
+          ],
+          "effectId": "tr_resupply",
+          "rulesText": "消耗 1 彈藥箱，恢復友艦一張已消耗的標準導彈/魚雷至棄牌堆；每彈藥箱僅 1 發，不恢復本卡/箱子/炸彈/實驗卡。此命令本戰鬥耗盡。"
+        },
+        {
+          "id": "tr_priority",
+          "nameZh": "優先調度",
+          "count": 1,
+          "baseCost": 1,
+          "category": "tactic",
+          "destination": "discard",
+          "tags": [
+            "special"
+          ],
+          "effectId": "tr_priority",
+          "rulesText": "指定友艦，其本回合下一張非政策牌的直接傷害、直接護盾與直接治療量 +20%；若原始 CP >=2 則 -1 CP（不疊加其他 -1）。不擴大抽牌/部署量/貨艙/AC/減傷比例/持續時間。"
+        }
+      ]
+    }
+  ]
+}
