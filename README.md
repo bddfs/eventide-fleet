@@ -1,6 +1,24 @@
-# 遠星協定 — M1 艦隊戰術 Demo
+# 遠星協定 — Eventide Fleet
 
 單人控制曙光號戰列艦，對戰依固定模式行動的護衛艦。使用提供的 v0.2 牌表與規則，保留 16 張卡牌、6 張手牌、3 CP、政策、護盾、護甲、消耗魚雷及完整勝負流程。
+
+## 三人協作入口
+
+本倉庫獨立管理遠星協定的程式、遊戲規則及開發規劃。三位成員各自 clone 本倉庫，在各自的 Codex 中開啟專案根目錄。
+
+GitHub：[bddfs/eventide-fleet](https://github.com/bddfs/eventide-fleet)。私人倉庫需先取得組織或倉庫存取權。
+
+```sh
+git clone https://github.com/bddfs/eventide-fleet.git
+cd eventide-fleet
+```
+
+- [目前進度](docs/STATUS.md)：M1 已完成，M2 尚未開始。
+- [三人工作分解與 Codex 任務範本](docs/08_TEAM_WBS.md)：負責人、檔案範圍、依賴、合併順序與驗收條件。
+- [產品範圍與里程碑](docs/00_SCOPE.md)、[驗收規格](docs/06_ACCEPTANCE.md)。
+- [Codex 專案指引](AGENTS.md)：每次開工先讀，再讀工作單相關規則。
+
+一張工作單使用一條 `codex/` 功能分支，透過 PR 由另一位成員審閱後合併。共用資料與操作介面先合併，再分頭接入各自模組。詳細分工以 WBS 為準。
 
 ## 本機啟動
 

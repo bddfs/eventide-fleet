@@ -40,3 +40,10 @@ M1 已完成。其他四種艦、編隊效果、多人、經濟系統、存檔�
 - npm run build：通過，TypeScript 檢查成功，Vite 產生 dist/index.html、CSS、JS 與本地圖片。
 - 手機出牌預覽改為底部操作面板，已實際確認可見且可操作。
 
+## 獨立倉庫協作準備 — 2026-09-16
+
+- 新增 `docs/08_TEAM_WBS.md`：三人 M2 工作分解、依賴、檔案負責人、验收與 Codex 提示詞。README 加入協作及 clone 入口。
+- 本次重跑 `npm run test`：26 項通過；`npm run typecheck`：通過；`npm run build`：通過。
+- 測試及建置初次在受限環境遇到 esbuild 子程序 `spawn EPERM`，提升權限重跑後通過。
+- 本次僅整理協作文件與倉庫，未開始 M2，未重跑瀏覽器驗收。
+
